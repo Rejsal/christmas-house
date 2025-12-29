@@ -371,7 +371,7 @@ class App {
 
       if (this._fireLight && this._fireMaterial) {
         const time = this._fireMaterial.uniforms.uTime.value;
-        const flicker = 1.0 + 0.15 * Math.sin(time * 6.0);
+        const flicker = 1.0 + 0.13 * Math.sin(time * 3.0);
         this._fireLight.intensity = 30 * flicker;
       }
       this._scene.fog = new THREE.FogExp2(0x000000, 0.2);
