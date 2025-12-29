@@ -290,15 +290,14 @@ class App {
           this._fireMaterial = fireMaterial;
 
           // Add fire light
-          const fireLight = new THREE.PointLight(0xff6600, 5, 10);
-          fireLight.position.copy(hearth.position);
-          fireLight.position.y += 1.2;
-          fireLight.position.x -= 0.2;
-          fireLight.castShadow = true;
-          fireLight.shadow.mapSize.width = 256;
-          fireLight.shadow.mapSize.height = 256;
-          gltf.scene.add(fireLight);
-          this._fireLight = fireLight;
+          this._fireLight = new THREE.PointLight(0xff6600, 5, 10);
+          this._fireLight.position.copy(hearth.position);
+          this._fireLight.position.y += 1.2;
+          this._fireLight.position.x -= 0.2;
+          this._fireLight.castShadow = true;
+          this._fireLight.shadow.mapSize.width = 256;
+          this._fireLight.shadow.mapSize.height = 256;
+          gltf.scene.add(this._fireLight);
         }
 
         gltf.scene.traverse((child) => {
@@ -370,9 +369,10 @@ class App {
         this._fireMaterial.uniforms.uTime.value += deltaTime;
       }
 
-      if (this._fireLight) {
-        this._fireLight.intensity =
-          20 + Math.sin(this._clock.getElapsedTime() * 10) * 0.5;
+      if (this._fireLight && this._fireMaterial) {
+        const time = this._fireMaterial.uniforms.uTime.value;
+        const flicker = 1.0 + 0.15 * Math.sin(time * 6.0);
+        this._fireLight.intensity = 30 * flicker;
       }
       this._scene.fog = new THREE.FogExp2(0x000000, 0.2);
 
