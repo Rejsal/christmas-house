@@ -80,16 +80,16 @@ class App {
   createFloor() {
     const floorAlphaTexture = this._textureLoader.load("textures/alpha.webp");
     const floorColorTexture = this._textureLoader.load(
-      "textures/snow/snow_02_diff_2k.jpg"
+      "textures/snow/snow_02_diff_1k.jpg"
     );
     const floorARMTexture = this._textureLoader.load(
-      "textures/snow/snow_02_arm_2k.jpg"
+      "textures/snow/snow_02_arm_1k.jpg"
     );
     const floorNormalTexture = this._textureLoader.load(
-      "textures/snow/snow_02_nor_gl_2k.jpg"
+      "textures/snow/snow_02_nor_gl_1k.jpg"
     );
     const floorDisplacementTexture = this._textureLoader.load(
-      "textures/snow/snow_02_disp_2k.jpg"
+      "textures/snow/snow_02_disp_1k.jpg"
     );
 
     floorColorTexture.colorSpace = THREE.SRGBColorSpace;
